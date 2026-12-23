@@ -52,22 +52,6 @@ document.addEventListener('DOMContentLoaded', function () {
         sections.forEach(function (sec) { navObserver.observe(sec); });
     }
 
-    /* ---------- tabs ---------- */
-    var tabLinks = document.querySelectorAll('.tab-links');
-    var tabContents = document.querySelectorAll('.tab-content');
-    tabLinks.forEach(function (tab, index) {
-        tab.addEventListener('click', function () {
-            tabLinks.forEach(function (link) {
-                link.classList.remove('active-link');
-                link.setAttribute('aria-selected', 'false');
-            });
-            tabContents.forEach(function (content) { content.classList.remove('active-tab'); });
-            tab.classList.add('active-link');
-            tab.setAttribute('aria-selected', 'true');
-            tabContents[index].classList.add('active-tab');
-        });
-    });
-
     /* ---------- reveal on scroll + count-up ---------- */
     function countUp(el) {
         var target = parseInt(el.dataset.count, 10);
@@ -132,8 +116,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 '  <b>clear</b>       clear the screen';
         },
         whoami: function () {
-            return 'Sanjeev Prasad. Backend engineer at Daffodil Software, Gurugram.\n' +
-                'B.Tech IT (9.19 CGPA). Likes gRPC, fast queries and a quiet pager.';
+            return 'Sanjeev Prasad. Software Development Engineer in Gurugram.\n' +
+                'B.Tech IT (9.19 CGPA). Builds scalable systems, backend services, and applied AI.';
         },
         experience: function () {
             return '<b>Daffodil Software</b> · SDE · Jan 2025 – Present\n' +
@@ -145,15 +129,15 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         skills: function () {
             return '<b>lang</b>   C#, Python, C++, JavaScript, SQL\n' +
-                '<b>back</b>   .NET Core, ASP.NET Core, EF Core, FastAPI\n' +
+                '<b>back</b>   .NET Core, ASP.NET Core, EF Core, FastAPI, React\n' +
                 '<b>arch</b>   Microservices, gRPC, REST, JWT, OAuth 2.0\n' +
                 '<b>data</b>   PostgreSQL, Redis, MongoDB, MySQL\n' +
                 '<b>cloud</b>  AWS SQS, S3, Cognito, AppConfig, CloudWatch\n' +
                 '<b>ai</b>     ReAct agents, MCP, hybrid RAG, pgvector';
         },
         projects: function () {
-            return '<b>ai-agent-ecommerce</b>  agentic support, fast path &lt; 80ms\n' +
-                '<b>swiftmart</b>           e-commerce, gRPC + semantic search\n' +
+            return '<b>swiftmart</b>           e-commerce, gRPC + semantic search\n' +
+                '<b>ai-agent-ecommerce</b>  agentic support, fast path &lt; 80ms\n' +
                 '<b>social-insights.ai</b>  post analyzer with Gemini\n' +
                 '<b>yoga-delight</b>        real-time pose correction\n' +
                 'More: <a href="#projects">/projects</a>';
