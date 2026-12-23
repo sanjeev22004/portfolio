@@ -3,186 +3,331 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Sanjeev Prasad — Backend Engineer (.NET, gRPC, AWS)</title>
+    <meta name="description" content="Sanjeev Prasad is a Software Development Engineer at Daffodil Software building .NET microservices, gRPC services and AWS-backed systems.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div id="header">
-    <div class="container first-page">
-        <nav>
-            <ul>
-                <li><a href="#header">Home</a></li>
-                <li><a href="#about">About Me</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact Me</a></li>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Sanjeev Prasad, home"><span class="dot"></span>sanjeev<b>.prasad</b></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <nav id="nav-links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#wins">Wins</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-solid btn-sm" href="Sanjeev_Prasad_Resume.pdf" download="Sanjeev_Prasad_Resume.pdf">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Resume
+        </a>
+    </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span>200 OK · Software Development Engineer @ Daffodil Software</p>
+        <h1>I build backends that stay <em>fast</em> when the traffic shows up.</h1>
+        <p class="lede">I'm Sanjeev Prasad, a backend engineer in Gurugram. For the last two years I've designed .NET microservices, gRPC contracts and AWS-backed systems, and lately agentic AI that knows when not to call the model.</p>
+        <div class="cta">
+            <a class="btn btn-solid" href="Sanjeev_Prasad_Resume.pdf" download="Sanjeev_Prasad_Resume.pdf">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download resume
+            </a>
+            <a class="btn btn-ghost" href="#projects">See the work</a>
+        </div>
+    </div>
+
+    <div class="term" id="terminal">
+        <div class="term-bar">
+            <i></i><i></i><i></i>
+            <span>sanjeev@prod: ~</span>
+        </div>
+        <div class="term-body" id="term-out" aria-live="polite">
+            <p class="cmd"><span class="prompt">$</span> whoami</p>
+            <pre class="out">{
+  <span class="k">"name"</span>: <span class="s">"Sanjeev Prasad"</span>,
+  <span class="k">"role"</span>: <span class="s">"Software Development Engineer"</span>,
+  <span class="k">"company"</span>: <span class="s">"Daffodil Software"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"C#"</span>, <span class="s">".NET"</span>, <span class="s">"gRPC"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"Redis"</span>, <span class="s">"AWS"</span>],
+  <span class="k">"location"</span>: <span class="s">"Gurugram, India"</span>
+}</pre>
+            <p class="out dim">This terminal works. Type <b>help</b> or tap a command below.</p>
+        </div>
+        <form class="term-input" id="term-form" autocomplete="off">
+            <label class="prompt" for="term-field">$</label>
+            <input id="term-field" type="text" spellcheck="false" autocapitalize="off" placeholder="type a command…" aria-label="Terminal command">
+        </form>
+        <div class="term-chips" aria-label="Quick commands">
+            <button type="button" data-cmd="experience">experience</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="contact">contact</button>
+            <button type="button" data-cmd="resume">resume ↓</button>
+        </div>
+    </div>
+</section>
+
+<!-- ============ METRICS ============ -->
+<section class="metrics" aria-label="Numbers from production">
+    <div class="metric"><b data-count="10" data-suffix="+">10+</b><span>microservices designed</span></div>
+    <div class="metric"><b data-count="50" data-suffix="%">50%</b><span>faster endpoints with Redis</span></div>
+    <div class="metric"><b data-count="800" data-suffix="ms">800ms</b><span>SLA target met</span></div>
+    <div class="metric"><b data-count="90" data-suffix="%">90%</b><span>unit-test coverage</span></div>
+    <div class="metric"><b data-count="500" data-suffix="+">500+</b><span>DSA problems solved</span></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+    <p class="route"><span>GET</span> /about</p>
+    <div class="about-grid">
+        <figure class="portrait reveal">
+            <img src="images/sanjeev.jpg" alt="Sanjeev Prasad smiling, wearing a black shirt">
+            <figcaption>Ranchi-raised · Gurugram-based</figcaption>
+        </figure>
+        <div class="reveal">
+            <h2>Backend first, curious about everything behind the request.</h2>
+            <p>I joined Daffodil Software as an intern in January 2025 and stayed on as a Software Development Engineer. Most of my days go into service boundaries, API contracts, caching, and finding out why something is slow before a user does.</p>
+            <p>Outside work I solve problems competitively (70+ LeetCode contests so far) and build side projects where I can try the ideas production won't let me rush: retrieval pipelines, agent routing, semantic search.</p>
+
+            <div class="tabs" role="tablist" aria-label="Profile details">
+                <button class="tab-links active-link" role="tab" aria-selected="true">Skills</button>
+                <button class="tab-links" role="tab" aria-selected="false">Education</button>
+                <button class="tab-links" role="tab" aria-selected="false">Coursework</button>
+            </div>
+
+            <div class="tab-content active-tab" role="tabpanel">
+                <dl class="skills">
+                    <dt>Languages</dt>
+                    <dd><span>C#</span><span>Python</span><span>C++</span><span>C</span><span>JavaScript</span><span>SQL</span></dd>
+                    <dt>Backend</dt>
+                    <dd><span>.NET Core</span><span>ASP.NET Core</span><span>Entity Framework Core</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>Express</span><span>React</span></dd>
+                    <dt>Architecture &amp; security</dt>
+                    <dd><span>Microservices</span><span>gRPC</span><span>REST</span><span>Event-driven</span><span>System design</span><span>JWT</span><span>OAuth 2.0</span></dd>
+                    <dt>AI &amp; LLM</dt>
+                    <dd><span>Agentic AI (ReAct)</span><span>MCP</span><span>Hybrid RAG</span><span>pgvector</span><span>SentenceTransformers</span><span>Gemini API</span><span>Groq</span><span>Ollama</span><span>Langfuse</span></dd>
+                    <dt>Data</dt>
+                    <dd><span>PostgreSQL</span><span>Redis</span><span>MongoDB</span><span>MySQL</span><span>MS SQL Server</span><span>AWS DocumentDB</span></dd>
+                    <dt>Cloud &amp; observability</dt>
+                    <dd><span>AWS SQS</span><span>S3</span><span>Cognito</span><span>AppConfig</span><span>CloudWatch</span><span>Azure DevOps</span><span>CI/CD</span><span>OpenTelemetry</span><span>Jaeger</span><span>Prometheus</span><span>Grafana</span><span>SonarQube</span></dd>
+                </dl>
+            </div>
+
+            <div class="tab-content" role="tabpanel">
+                <ul class="edu">
+                    <li>
+                        <b>Dr Akhilesh Das Gupta Institute of Professional Studies, Delhi</b>
+                        <span>B.Tech, Information Technology · 2021 – 2025</span>
+                        <em>9.19 CGPA (91.9%)</em>
+                    </li>
+                    <li>
+                        <b>Army Public School, Ranchi</b>
+                        <span>CBSE Class XII, PCM · 2020 – 2021</span>
+                        <em>94.4%</em>
+                    </li>
+                    <li>
+                        <b>Army Public School, Ranchi</b>
+                        <span>CBSE Class X · 2018 – 2019</span>
+                        <em>92.5%</em>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="tab-content" role="tabpanel">
+                <dl class="skills">
+                    <dt>Core CS</dt>
+                    <dd><span>Data Structures &amp; Algorithms</span><span>Database Management Systems</span><span>Object-Oriented Programming</span><span>Computer Networks</span><span>Operating Systems</span><span>Artificial Intelligence</span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" class="section">
+    <p class="route"><span>GET</span> /experience</p>
+    <h2 class="reveal">Two years in production, read as a trace.</h2>
+
+    <div class="trace reveal" role="img" aria-label="Career timeline: B.Tech in Information Technology 2021 to 2025, first place at Byte Battle in 2023, internship at Daffodil Software January to July 2025, Software Development Engineer at Daffodil Software from July 2025 to present.">
+        <div class="trace-axis" aria-hidden="true">
+            <span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span>
+        </div>
+        <div class="trace-row">
+            <div class="trace-label">education <small>B.Tech IT · ADGIPS</small></div>
+            <div class="trace-lane"><div class="span s-edu" style="--l:8.3%;--w:66.7%">9.19 CGPA</div></div>
+        </div>
+        <div class="trace-row">
+            <div class="trace-label">contest <small>BYTE BATTLE · CodeChef</small></div>
+            <div class="trace-lane"><div class="span s-win" style="--l:38%;--w:9%">1st place</div></div>
+        </div>
+        <div class="trace-row">
+            <div class="trace-label">daffodil <small>SDE intern</small></div>
+            <div class="trace-lane"><div class="span s-int" style="--l:66.7%;--w:8.3%">7 mo</div></div>
+        </div>
+        <div class="trace-row">
+            <div class="trace-label">daffodil <small>Software Dev Engineer</small></div>
+            <div class="trace-lane"><div class="span s-sde" style="--l:75%;--w:25%">present →</div></div>
+        </div>
+    </div>
+
+    <article class="job reveal">
+        <header>
+            <div>
+                <h3>Software Development Engineer</h3>
+                <p>Daffodil Software · Gurugram, on-site</p>
+            </div>
+            <p class="when">Jan 2025 – Present</p>
+        </header>
+        <ul class="log">
+            <li><span class="tag">arch</span><p>Designed <b>10+ microservices</b> talking over gRPC and REST, with cleaner data flow between services.</p></li>
+            <li><span class="tag">api</span><p>Built versioned REST APIs in ASP.NET Core with dependency injection, validation middleware and standard error handling.</p></li>
+            <li><span class="tag">perf</span><p>Hit an <b>800ms SLA</b> through indexing, query tuning and moving work to background processing.</p></li>
+            <li><span class="tag">cache</span><p>Rolled out Redis distributed caching across key services: lower database load, <b>50% faster</b> endpoints.</p></li>
+            <li><span class="tag">auth</span><p>Secured APIs with JWT, OAuth 2.0 and API keys, using policy-based authorization across services.</p></li>
+            <li><span class="tag">aws</span><p>Used SQS for event-driven messaging, S3 for storage, Cognito for identity, AppConfig for feature config.</p></li>
+            <li><span class="tag">o11y</span><p>Wired up CloudWatch logs, Jaeger + OpenTelemetry tracing and Prometheus metrics: <b>60% better</b> issue visibility.</p></li>
+            <li><span class="tag">quality</span><p>Kept <b>90% unit-test coverage</b> with SonarQube gates and steady peer review.</p></li>
+            <li><span class="tag">pkg</span><p>Shipped shared internal packages for error handling, authorization and utilities, cutting duplicated code.</p></li>
+            <li><span class="tag">oncall</span><p>Diagnosed production incidents across distributed services in a 50+ person engineering org.</p></li>
+        </ul>
+    </article>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="section">
+    <p class="route"><span>GET</span> /projects</p>
+    <h2 class="reveal">Side projects, deployed like services.</h2>
+
+    <div class="projects">
+        <article class="card card-wide reveal">
+            <div class="card-head"><span class="svc">ai-agent-ecommerce</span><span class="status">28 commits</span></div>
+            <h3>Agentic AI support resolution</h3>
+            <p>A stateful support agent for e-commerce that handles catalog, shipping, orders, returns and refunds. Routine questions never touch the LLM; hard ones get a ReAct agent with guarded tools.</p>
+
+            <div class="flow" aria-label="Request routing: fast path under 80 milliseconds with zero tokens, or slow path through a ReAct agent using 9 MCP tools and hybrid RAG">
+                <div class="node">query</div>
+                <div class="arrow"></div>
+                <div class="node node-key">router</div>
+                <div class="branches">
+                    <div class="branch"><div class="arrow"></div><div class="node node-fast">fast path<small>&lt; 80ms · 0 tokens</small></div></div>
+                    <div class="branch"><div class="arrow"></div><div class="node node-slow">ReAct agent<small>9 MCP tools · hybrid RAG</small></div></div>
+                </div>
+            </div>
+
+            <ul class="points">
+                <li>Hybrid retrieval: pgvector + BM25, fused with RRF and reranked by a cross-encoder</li>
+                <li>Prompt-injection defense, domain boundary classifier, JWT auth and PII scrubbing</li>
+                <li>1.3M+ records seeded into PostgreSQL 16 in about 180s; retries with backoff and jitter</li>
             </ul>
-        </nav>
+            <div class="chips"><span>Python</span><span>FastAPI</span><span>PostgreSQL 16</span><span>pgvector</span><span>MCP</span><span>Groq / Ollama</span><span>Langfuse</span></div>
+            <div class="links"><a href="https://github.com/sanjeev22004/Ai-agent---ecommerce" target="_blank" rel="noopener">Source on GitHub ↗</a></div>
+        </article>
 
-        <div class="header-text">
-            <p>Software Engineer</p>
-            <h1>Hi, I'm <span>Sanjeev Prasad</span>,<br>from Delhi, India</h1>
+        <article class="card reveal">
+            <div class="card-head"><span class="svc">swiftmart</span><span class="status live">live</span></div>
+            <h3>Swift Mart</h3>
+            <p>E-commerce platform built twice: as decoupled .NET Core microservices with gRPC between Product and Search, and as a full-stack Express app with Razorpay payments.</p>
+            <ul class="points">
+                <li>Semantic product search on local vector embeddings</li>
+                <li>JWT role-based access control</li>
+            </ul>
+            <div class="chips"><span>.NET Core</span><span>gRPC</span><span>EF Core</span><span>PostgreSQL</span><span>Node.js</span><span>MongoDB</span></div>
+            <div class="links">
+                <a href="https://swiftmart.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a href="https://github.com/sanjeev22004/swiftMart" target="_blank" rel="noopener">Source ↗</a>
+            </div>
+        </article>
+
+        <article class="card reveal">
+            <div class="card-head"><span class="svc">social-insights.ai</span><span class="status">ml</span></div>
+            <h3>Social Insights AI</h3>
+            <p>Analyzes social posts before you publish them: sentiment and subjectivity, predicted engagement, and rewrite suggestions from Gemini.</p>
+            <ul class="points">
+                <li>Engagement prediction with Python ML models</li>
+                <li>Content recommendations via Gemini API</li>
+            </ul>
+            <div class="chips"><span>Python</span><span>Flask</span><span>Gemini API</span><span>ML</span></div>
+            <div class="links"><a href="https://github.com/sanjeev22004/social-insights.ai" target="_blank" rel="noopener">Source ↗</a></div>
+        </article>
+
+        <article class="card reveal">
+            <div class="card-head"><span class="svc">yoga-delight</span><span class="status">cv</span></div>
+            <h3>Yoga Delight</h3>
+            <p>A yoga companion that detects your pose in real time with a classification model and tells you how to correct it, alongside an interactive pose library.</p>
+            <div class="chips"><span>Python</span><span>Classification model</span><span>JavaScript</span></div>
+            <div class="links"><a href="https://github.com/sanjeev22004/Yoga_Delight" target="_blank" rel="noopener">Source ↗</a></div>
+        </article>
+
+        <article class="card card-archive reveal">
+            <div class="card-head"><span class="svc">archive/</span><span class="status">earlier builds</span></div>
+            <ul class="archive">
+                <li><a href="https://github.com/sanjeev22004/WatchWise/" target="_blank" rel="noopener"><b>WatchWise</b><span>movie recommendations</span></a></li>
+                <li><a href="https://github.com/sanjeev22004/WeatherWhisperer/" target="_blank" rel="noopener"><b>Weather Whisperer</b><span>weather forecasts</span></a></li>
+                <li><a href="https://github.com/sanjeev22004/Quick-tick" target="_blank" rel="noopener"><b>Quick Tick</b><span>to-do list</span></a></li>
+                <li><a href="https://github.com/sanjeev22004/sanke-game/" target="_blank" rel="noopener"><b>Snake</b><span>the classic, in JavaScript</span></a></li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<!-- ============ WINS ============ -->
+<section id="wins" class="section">
+    <p class="route"><span>GET</span> /wins</p>
+    <h2 class="reveal">Competitive programming keeps me sharp.</h2>
+    <div class="wins">
+        <div class="win reveal">
+            <b>1st</b>
+            <p>BYTE BATTLE, organized by CodeChef ADGIPS, 2023</p>
+        </div>
+        <div class="win reveal">
+            <b data-count="70" data-suffix="+">70+</b>
+            <p>LeetCode contests, and 500+ problems across LeetCode, CodeChef and GeeksforGeeks</p>
+        </div>
+        <div class="win reveal">
+            <b>5</b>
+            <p>national hackathons</p>
+            <div class="chips"><span>Flipkart Grid 5.0</span><span>Flipkart Grid 6.0</span><span>HackOn Amazon S4</span><span>EY Techathon 4.0</span><span>Woodpecker</span></div>
         </div>
     </div>
-</div>
-<!-- ...........................about........... -->
-<div id="about">
-    <div class="container">
-        <div class="row">
-            <div class="about-col-1">
-                <img src="images/1.png" alt="my image">
-            </div>
-            <div class="about-col-2">
-                <h1 class="sub-title">About Me</h1>
-                <p class="bio">
-                    Myself Sanjeev Prasad, 👨‍💻 Passionate about coding, with a strong foundation in DSA.<br>
-                    👨‍💻 4rd-year IT student<br>
-                    💻 Proficient in DSA (C++)<br>
-                    🌐 MERN stack developer<br>
-                    🏆 Participated in over 50 LeetCode contests<br>
-                    🏸 Enjoys playing chess and badminton<br>
-                    I am enthusiastic about embracing opportunities that enhance my knowledge and contribute to exciting projects. Don't hesitate to connect with me for discussions on any technology-related topics. Let's collaborate and make a meaningful impact together! 🚀
-                </p>
-                <div class="tab-titles">
-                    <p class="tab-links active-link">Skills</p>
-                    <p class="tab-links">Education</p>
-                    <p class="tab-links">Coursework</p>
-                </div>
-                <div class="tab-content active-tab">
-                    <ul>
-                        <li><span class="category">Programming Languages:</span> <span class="highlight">C++, C, JavaScript</span></li>
-                        <li><span class="category">Frontend Development:</span> <span class="highlight">HTML, CSS, JavaScript, React</span></li>
-                        <li><span class="category">Backend Development:</span> <span class="highlight">Node.js, Express</span></li>
-                        <li><span class="category">Database:</span> <span class="highlight">MongoDB, MySQL</span></li>
-                        <li><span class="category">Version Control:</span> <span class="highlight">Git, GitHub</span></li>
-                        <li><span class="category">Soft Skills:</span> <span class="highlight">Problem-solving, Time-management, Collaborative, Adaptable, Analytical</span></li>
-                        <li><span class="category">Familiar With:</span> <span class="highlight">PHP, Python, Java</span></li>
-                    </ul>
-                </div>
-                
-                <!-- Education tab content -->
-                <div class="tab-content">
-                    <ul>
-                        <li>
-                            <span class="institution">Dr Akhilesh Das Gupta Institute of Technology and Management, India</span>
-                            <br>
-                            <span class="course">B TECH Information Technology</span>
-                            <br>
-                            <span class="duration">2021 - 2025</span>
-                        </li>
-                        <li>
-                            <span class="institution">Army Public School, Ranchi</span>
-                            <br>
-                            <span class="course">CBSE (Class XII), Aggregate: 94.4</span>
-                            <br>
-                            <span class="duration">2020 - 2021</span>
-                        </li>
-                        <li>
-                            <span class="institution">Army Public School, Ranchi</span>
-                            <br>
-                            <span class="course">CBSE (Class X), Aggregate: 93.4</span>
-                            <br>
-                            <span class="duration">2018 - 2019</span>
-                        </li>
-                    </ul>
-                </div>
+</section>
 
-                <!-- Coursework tab content -->
-                <div class="tab-content">
-                    <ul>
-                        <li><span class="subject">Data Structures and Algorithms</span></li>
-                        <li><span class="subject">Operating Systems</span></li>
-                        <li><span class="subject">Computer Networks</span></li>
-                        <li><span class="subject">Object-oriented Programming Language</span></li>
-                        <li><span class="subject">Database Management</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact">
+    <p class="route"><span>POST</span> /contact</p>
+    <h2 class="reveal">Have a backend problem worth solving? Let's talk.</h2>
+    <a class="mail reveal" href="mailto:sanjeevprasad2004@gmail.com">sanjeevprasad2004@gmail.com</a>
+    <p class="phone reveal"><a href="tel:+917546022671">+91 75460 22671</a></p>
+    <div class="cta center reveal">
+        <a class="btn btn-solid" href="Sanjeev_Prasad_Resume.pdf" download="Sanjeev_Prasad_Resume.pdf">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0L4.5 6.5M8 10l3.5-3.5M2 13.5h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download resume (PDF)
+        </a>
+        <a class="btn btn-ghost" href="Sanjeev_Prasad_Resume.pdf" target="_blank" rel="noopener">View in browser</a>
     </div>
-</div>
+    <ul class="socials reveal">
+        <li><a href="https://www.linkedin.com/in/sanjeev2004/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/sanjeev22004" target="_blank" rel="noopener">GitHub ↗</a></li>
+        <li><a href="https://leetcode.com/u/sanjeevprasad2004/" target="_blank" rel="noopener">LeetCode ↗</a></li>
+        <li><a href="https://linktr.ee/sanjeevprasad2004" target="_blank" rel="noopener">Linktree ↗</a></li>
+    </ul>
+</section>
 
-<!-- ...........................about........... -->
+</main>
 
-<!-- ...........................projects........... -->
-<!-- Projects Section -->
-<div id="projects">
-    <div class="container">
-        <h1 class="sub-title">My Work</h1>
-        <div class="work-list">
-            <div class="work">
-                <img src="images/weather.webp">
-                <div class="layer">
-                    <h3>Weather Forecast</h3>
-                    <p>Weather forecasting application providing accurate and up-to-date weather information.</p>
-                    <a href="https://github.com/sanjeev22004/WeatherWhisperer/" target="_blank">⌂</a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/list.png">
-                <div class="layer">
-                    <h3>Quick Tick</h3>
-                    <p>A simple and effective to-do list application to manage your daily tasks efficiently.</p>
-                    <a href="https://github.com/sanjeev22004/Quick-tick" target="_blank">⌂</a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="images/snake.png">
-                <div class="layer">
-                    <h3>Snake Game</h3>
-                    <p>Classic snake game implemented in JavaScript, providing a fun and nostalgic experience.</p>
-                    <a href="https://github.com/sanjeev22004/sanke-game/" target="_blank">⌂</a>
-                </div>
-            </div>
-        </div>
-        <!-- Hidden additional projects -->
-        <div class="work-list more-projects" style="display: none;">
-            <div class="work">
-                <img src="https://static.vecteezy.com/system/resources/previews/000/582/353/original/vector-shopping-icon.jpg">
-                <div class="layer">
-                    <h3>SwiftMart</h3>
-                    <p>An e-commerce platform offering swift shopping experiences with user authentication and secure browsing.</p>
-                    <a href="https://github.com/sanjeev22004/swiftMart" target="_blank"><i class="fas fa-shopping-cart"></i></a>
-                </div>
-            </div>
-            <div class="work">
-                <img src="https://th.bing.com/th/id/OIP.Y_hXYsJfe5mdCBygKR0LBgHaHa?rs=1&pid=ImgDetMain">
-                <div class="layer">
-                    <h3>WatchWise</h3>
-                    <p>Dynamic movie recommendation platform delivering movie suggestions based on user preferences.</p>
-                    <a href="https://github.com/sanjeev22004/WatchWise/" target="_blank"><i class="fas fa-film"></i></a>
-                </div>
-            </div>
-            <div class="work" style="background-color: rgb(45, 41, 41);">
-                <div class="layer">
-                    <h3>YogaDelight</h3>
-                    <p>A personalized yoga application that uses AI to accurately detect and correct your poses. With a vast library of yoga poses, detailed instructions, and real-time feedback, it’s your perfect yoga partner.</p>
-                    <a href="https://github.com/sanjeev22004/Yoga_Delight" target="_blank"><i class="fas fa-spa"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <a href="#" class="btn show-more">See More</a>
-</div>
-
-<!-- ...........................contact...... -->
-<!-- ...........................contact...... -->
-<!-- Contact Section -->
-<div id="contact">
-    <div class="container">
-        <h1 class="sub-title">Contact Me</h1>
-        <div class="phone_number">+91-7546022671</div>
-       <div class="mail"><a href="mailto:sanjeevprasad2004@gmail.com" target="_blank"><i class="fas fa-envelope"></i>sanjeevprasad2004@gmail.com</a></div>
-        
-        
-        <div class="contact-list">
-            
-            <a href="https://www.linkedin.com/in/sanjeev-prasad-41146025b/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/sanjeev22004" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://leetcode.com/sanjeevprasad2004/" target="_blank"><i class="fas fa-code"></i></a>
-        </div>
-    </div>
-</div>
+<footer class="foot">
+    <span>© <span id="year">2026</span> Sanjeev Prasad</span>
+    <span class="mono">uptime: since Jan 2025 · status: <i class="ok">healthy</i></span>
+</footer>
 
 <script src="script.js"></script>
 </body>
