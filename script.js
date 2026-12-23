@@ -15,17 +15,41 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ---------- mobile menu ---------- */
     var menuBtn = document.querySelector('.menu-btn');
     var navLinks = document.getElementById('nav-links');
+    function closeMenu() {
+        if (!navLinks || !menuBtn) return;
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+    }
     if (menuBtn && navLinks) {
         menuBtn.addEventListener('click', function () {
             var open = navLinks.classList.toggle('open');
             menuBtn.setAttribute('aria-expanded', open);
         });
         navLinks.addEventListener('click', function (e) {
-            if (e.target.closest('a')) {
-                navLinks.classList.remove('open');
-                menuBtn.setAttribute('aria-expanded', 'false');
-            }
+            if (e.target.closest('a')) closeMenu();
         });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav')) closeMenu();
+        });
+    }
+
+    /* ---------- active nav route ---------- */
+    var sectionAnchors = document.querySelectorAll('#nav-links a[href^="#"]');
+    var sections = document.querySelectorAll('main section[id]');
+    if ('IntersectionObserver' in window && sections.length && sectionAnchors.length) {
+        var navObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var id = '#' + entry.target.id;
+                sectionAnchors.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === id);
+                });
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(function (sec) { navObserver.observe(sec); });
     }
 
     /* ---------- tabs ---------- */
@@ -62,19 +86,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     var watched = document.querySelectorAll('.reveal, .trace, [data-count]');
+    function revealElement(el) {
+        el.classList.add('in');
+        if (el.dataset.count && !el.dataset.counted) {
+            el.dataset.counted = '1';
+            countUp(el);
+        }
+    }
     if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
-                var el = entry.target;
-                el.classList.add('in');
-                if (el.dataset.count) countUp(el);
-                io.unobserve(el);
+                revealElement(entry.target);
+                io.unobserve(entry.target);
             });
-        }, { threshold: 0.15 });
-        watched.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.02, rootMargin: '0px 0px -24px 0px' });
+        watched.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96) {
+                revealElement(el);
+            } else {
+                io.observe(el);
+            }
+        });
     } else {
-        watched.forEach(function (el) { el.classList.add('in'); });
+        watched.forEach(revealElement);
     }
 
     /* ---------- terminal ---------- */
@@ -193,6 +229,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 e.preventDefault();
                 historyIndex = Math.min(history.length, historyIndex + 1);
                 field.value = history[historyIndex] || '';
+            } else if (e.key === 'Tab') {
+                var val = field.value.trim().toLowerCase();
+                if (!val) return;
+                var matches = Object.keys(commands).concat(['clear']).filter(function (c) {
+                    return c.indexOf(val) === 0;
+                });
+                if (matches.length === 1) {
+                    e.preventDefault();
+                    field.value = matches[0];
+                }
+            } else if (e.key === 'l' && e.ctrlKey) {
+                e.preventDefault();
+                out.innerHTML = '';
             }
         });
 
